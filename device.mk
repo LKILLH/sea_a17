@@ -263,11 +263,9 @@ PRODUCT_PACKAGES += \
     libbassboostsw \
     libbundleaidl \
     libdownmixaidl \
-    libdynproc \
     libdynamicsprocessingaidl \
     libequalizersw \
     libenvreverbsw \
-    libhapticgenerator \
     libhapticgeneratoraidl \
     libloudnessenhanceraidl \
     libnssw \
@@ -275,7 +273,6 @@ PRODUCT_PACKAGES += \
     libpresetreverbsw \
     libreverbaidl \
     libspatializersw \
-    libvibratorutils \
     libvirtualizersw \
     libvisualizeraidl \
     libvolumesw \
