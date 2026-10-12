@@ -225,23 +225,13 @@ PRODUCT_PACKAGES += \
 
 
 # Extra files
-TARGET_USES_VULKAN := true
 TARGET_EXCLUDES_AUDIOFX := true
 
 # DRM (Clearkey)
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
-# Audio
-SOONG_CONFIG_NAMESPACES += android_hardware_audio
-SOONG_CONFIG_android_hardware_audio += run_64bit
-SOONG_CONFIG_android_hardware_audio_run_64bit := true
-
-PRODUCT_PACKAGES += \
-    android.hardware.audio.service \
-    android.hardware.audio@7.1-impl \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.bluetooth.audio-impl
+PRODUCT_PACKAGES += android.hardware.bluetooth.audio-impl
 
 # Bluetooth
 PRODUCT_PACKAGES += \
@@ -263,9 +253,11 @@ PRODUCT_PACKAGES += \
     libbassboostsw \
     libbundleaidl \
     libdownmixaidl \
+    libdynproc \
     libdynamicsprocessingaidl \
     libequalizersw \
     libenvreverbsw \
+    libhapticgenerator \
     libhapticgeneratoraidl \
     libloudnessenhanceraidl \
     libnssw \
@@ -273,6 +265,7 @@ PRODUCT_PACKAGES += \
     libpresetreverbsw \
     libreverbaidl \
     libspatializersw \
+    libvibratorutils \
     libvirtualizersw \
     libvisualizeraidl \
     libvolumesw \
