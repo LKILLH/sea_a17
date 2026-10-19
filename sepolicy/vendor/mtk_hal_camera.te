@@ -1,6 +1,7 @@
 allow mtk_hal_camera camera_persist_file:file r_file_perms;
 allow mtk_hal_camera vendor_camera_data_file:file create_file_perms;
 allow mtk_hal_camera vendor_camera_data_file:dir create_dir_perms;
+allow mtk_hal_camera fwk_sensor_service:service_manager find;
 
 allow mtk_hal_camera persist_data_file:dir search;
 allow mtk_hal_camera camera_persist_file:dir search;
@@ -10,4 +11,7 @@ set_prop(mtk_hal_camera, vendor_camera_persist_prop)
 
 get_prop(mtk_hal_camera, vendor_camera_prop)
 set_prop(mtk_hal_camera, vendor_camera_prop)
-allow mtk_hal_camera fwk_sensor_service:service_manager find;
+
+r_dir_file(mtk_hal_camera, sysfs_therm)
+allow mtk_hal_camera sysfs_fpsgo:dir search;
+allow mtk_hal_camera sysfs_fpsgo:file rw_file_perms;
