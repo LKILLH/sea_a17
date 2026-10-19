@@ -82,7 +82,6 @@ PRODUCT_PACKAGES += \
     factory_init.connectivity.rc \
     factory_init.project.rc \
     factory_init.rc \
-    init.aee.rc \
     init.ago.rc \
     init.cgroup.rc \
     init.connectivity.common.rc \
@@ -92,6 +91,7 @@ PRODUCT_PACKAGES += \
     init.mt6781.usb.rc \
     init.mtkgki.rc \
     init.project.rc \
+    init.sea.power.rc \
     init.sensor_1_0.rc \
     init.stnfc.rc \
     init_connectivity.rc \
@@ -113,10 +113,6 @@ PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
     hardware/mediatek \
     hardware/xiaomi \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/google/pixel/pixelstats \
-    hardware/google/interfaces \
-    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek/libaedv \
     hardware/mediatek/wlan/wifi_hal
 
@@ -159,6 +155,9 @@ PRODUCT_PACKAGES += \
     SettingsOverlaySea \
     SystemUIOverlaySea \
     WifiOverlaySea
+
+PRODUCT_PACKAGES += \
+    XiaomiParts
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
@@ -226,15 +225,23 @@ PRODUCT_PACKAGES += \
 
 
 # Extra files
-# ION
-$(call soong_config_set_bool,libion,legacy_impl,true)
-
 TARGET_USES_VULKAN := true
 TARGET_EXCLUDES_AUDIOFX := true
 
 # DRM (Clearkey)
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
+
+# Audio
+SOONG_CONFIG_NAMESPACES += android_hardware_audio
+SOONG_CONFIG_android_hardware_audio += run_64bit
+SOONG_CONFIG_android_hardware_audio_run_64bit := true
+
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@7.1-impl \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.bluetooth.audio-impl
 
 # Bluetooth
 PRODUCT_PACKAGES += \
@@ -274,6 +281,9 @@ PRODUCT_PACKAGES += \
     libvolumesw \
     libextensioneffect
 
+# Dolby
+$(call inherit-product, hardware/dolby/dolby.mk)
+
 PRODUCT_PACKAGES += \
     MtkInCallService
 
@@ -300,9 +310,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/displayconfig/common_multi_factor_thermal_brightness_control.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/common_multi_factor_thermal_brightness_control.xml \
     $(LOCAL_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4627039422300187648.xml
 
-# Power
-$(call soong_config_set,power_libperfmgr,mode_extension_lib, //$(DEVICE_PATH):libperfmgr-ext-xiaomi)
-
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.xiaomi-multihal \
@@ -325,3 +332,6 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/sea/sea-vendor.mk)
+
+# MiuiCamera
+$(call inherit-product, vendor/xiaomi/sea-miuicamera/sea-miuicamera.mk)
