@@ -344,7 +344,6 @@ $(call inherit-product, vendor/xiaomi/sea-miuicamera/sea-miuicamera.mk)
 PRODUCT_PACKAGES += Iwlan
 
 # Dynamic Partitions
-PRODUCT_BUILD_SUPER_PARTITION := false
 
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := true
