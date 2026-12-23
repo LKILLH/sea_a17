@@ -91,7 +91,6 @@ PRODUCT_PACKAGES += \
     init.mt6781.usb.rc \
     init.mtkgki.rc \
     init.project.rc \
-    init.sea.power.rc \
     init.sensor_1_0.rc \
     init.stnfc.rc \
     init_connectivity.rc \
@@ -157,7 +156,6 @@ PRODUCT_PACKAGES += \
     WifiOverlaySea
 
 PRODUCT_PACKAGES += \
-    XiaomiParts
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay
@@ -244,7 +242,7 @@ SOONG_CONFIG_android_hardware_audio_run_64bit := true
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
     android.hardware.audio@7.1-impl \
-    android.hardware.audio.effect@7.0-impl
+    android.hardware.audio.effect@7.0-impl \
     android.hardware.bluetooth.audio-impl
 
 # Bluetooth
