@@ -5,7 +5,7 @@
     "branch": "16"
   },
   {
-    "repository": "raphakkj4/android_vendor_xiaomi_sea-miuicamera",
+    "repository": "LKILLH/miuicamera_sea",
     "target_path": "vendor/xiaomi/sea-miuicamera",
     "branch": "main"
   }
