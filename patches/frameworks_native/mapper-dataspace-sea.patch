@@ -1,0 +1,32 @@
+diff --git a/libs/ui/Gralloc5.cpp b/libs/ui/Gralloc5.cpp
+index d4ec87d..3da5370 100644
+--- a/libs/ui/Gralloc5.cpp
++++ b/libs/ui/Gralloc5.cpp
+@@ -948,19 +948,17 @@ status_t Gralloc5Mapper::getPlaneLayouts(buffer_handle_t bufferHandle,
+     return UNKNOWN_TRANSACTION;
+ }
+ 
+-status_t Gralloc5Mapper::getDataspace(buffer_handle_t bufferHandle,
++status_t Gralloc5Mapper::getDataspace(buffer_handle_t /*bufferHandle*/,
+                                       ui::Dataspace *outDataspace) const {
+-    auto value = getStandardMetadata<StandardMetadataType::DATASPACE>(mMapper, bufferHandle);
+-    if (value.has_value()) {
+-        *outDataspace = static_cast<ui::Dataspace>(*value);
+-        return OK;
+-    }
+-    return UNKNOWN_TRANSACTION;
++    // sea/ocean Mali mapper does not support DATASPACE metadata (error 7).
++    *outDataspace = ui::Dataspace::UNKNOWN;
++    return OK;
+ }
+ 
+-status_t Gralloc5Mapper::setDataspace(buffer_handle_t bufferHandle, ui::Dataspace dataspace) const {
+-    return setStandardMetadata<StandardMetadataType::DATASPACE>(mMapper, bufferHandle,
+-                                                                static_cast<Dataspace>(dataspace));
++status_t Gralloc5Mapper::setDataspace(buffer_handle_t /*bufferHandle*/,
++                                      ui::Dataspace /*dataspace*/) const {
++    // sea/ocean Mali mapper does not support DATASPACE metadata (error 7).
++    return OK;
+ }
+ 
+ status_t Gralloc5Mapper::getBlendMode(buffer_handle_t bufferHandle,
