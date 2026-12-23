@@ -339,3 +339,27 @@ $(call inherit-product, vendor/xiaomi/sea/sea-vendor.mk)
 
 # MiuiCamera
 $(call inherit-product, vendor/xiaomi/sea-miuicamera/sea-miuicamera.mk)
+
+# VoWiFi
+PRODUCT_PACKAGES += Iwlan
+
+# Dynamic Partitions
+PRODUCT_BUILD_SUPER_PARTITION := false
+
+# Kernel
+PRODUCT_ENABLE_UFFD_GC := true
+
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+PRODUCT_ALWAYS_PREOPT_EXTRACTED_APK := true
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
+PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
+PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+ART_BUILD_TARGET_NDEBUG := true
+ART_BUILD_TARGET_DEBUG := false
+ART_BUILD_HOST_NDEBUG := true
+ART_BUILD_HOST_DEBUG := false
+USE_DEX2OAT_DEBUG := false
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings \
+    SystemUI
