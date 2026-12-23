@@ -362,3 +362,6 @@ USE_DEX2OAT_DEBUG := false
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     Settings \
     SystemUI
+
+# NFC
+PRODUCT_PACKAGES += NfcNci
