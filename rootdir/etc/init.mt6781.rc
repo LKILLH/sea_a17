@@ -1184,3 +1184,7 @@ service charger /system/bin/charger
     seclabel u:r:charger:s0
     group system graphics
     #seclabel u:r:healthd:s0
+
+on post-fs-data
+    mkdir /data/vendor/audiohal 0770 audioserver audioserver
+    mkdir /data/vendor/audiohal/audio_param 0770 audioserver audioserver
