@@ -7,5 +7,5 @@
 runtime_resource_overlay {
     name: "CarrierConfigOverlaySea",
     aaptflags: ["--keep-raw-values"],
-    vendor: true,
+    product_specific: true,
 }
