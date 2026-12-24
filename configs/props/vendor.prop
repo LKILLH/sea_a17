@@ -663,3 +663,4 @@ persist.sys.sf.native_mode=0
 persist.vendor.sensor.mischeck=true
 persist.sys.usb.config=mtp,adb
 ro.debuggable=1
+persist.log.tag.mtkpower@impl=S
