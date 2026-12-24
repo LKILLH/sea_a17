@@ -17,6 +17,3 @@ allow mtk_hal_camera sysfs_fpsgo:dir search;
 allow mtk_hal_camera sysfs_fpsgo:file rw_file_perms;
 
 add_hwservice(mtk_hal_camera, hal_camerapostproc_xiaomi_hwservice)
-add_hwservice(hal_camera_default, hal_camerapostproc_xiaomi_hwservice)
-add_service(mtk_hal_camera, hal_cameraopt_service)
-add_service(hal_camera_default, hal_cameraopt_service)
