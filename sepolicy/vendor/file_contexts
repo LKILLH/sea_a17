@@ -161,3 +161,5 @@
 /vendor/lib(64)?/vendor\.mediatek\.hardware\.camera\.isphal@1\.[0-9]\.so u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/vendor\.mediatek\.hardware\.mms-V1-ndk\.so u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/vendor\.mediatek\.hardware\.mtkpower@1\.[0-9]\.so u:object_r:vendor_file:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.micharge-service u:object_r:hal_micharge_default_exec:s0
+/(vendor|system/vendor)/lib(64)?/libpqsharememory_mtk\.so u:object_r:same_process_hal_file:s0
