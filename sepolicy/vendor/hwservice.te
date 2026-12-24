@@ -1,2 +1,4 @@
 type vendor_hal_displayfeature_hwservice, hwservice_manager_type;
 type hal_micharge_hwservice, hwservice_manager_type;
+
+type hal_camerapostproc_xiaomi_hwservice, hwservice_manager_type;
