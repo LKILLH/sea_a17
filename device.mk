@@ -153,7 +153,8 @@ PRODUCT_PACKAGES += \
     TetheringConfigOverlay \
     SettingsOverlaySea \
     SystemUIOverlaySea \
-    WifiOverlaySea
+    WifiOverlaySea \
+    CarrierConfigOverlaySea
 
 PRODUCT_PACKAGES += \
 
