@@ -2279,7 +2279,7 @@ vendor/bin/bp_kmsetkey_ca
 vendor/bin/ccci_mdinit
 vendor/bin/ccci_rpcd
 # vendor/bin/charge_logger
-# vendor/bin/charon
+vendor/bin/charon
 vendor/bin/chipinfo
 # vendor/bin/consumerird
 # vendor/bin/dconfig
@@ -2293,7 +2293,7 @@ vendor/bin/displayfeature
 # vendor/bin/dtc_vendor
 #y vendor/bin/dumpsys
 # vendor/bin/em_hidl
-# vendor/bin/epdg_wod
+vendor/bin/epdg_wod
 # vendor/bin/factory
 # vendor/bin/ffu
 vendor/bin/fuelgauged
