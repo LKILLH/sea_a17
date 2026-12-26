@@ -2325,7 +2325,7 @@ vendor/bin/mtk_lbs_service
 # vendor/bin/mtk_plpath_utils_ota
 # vendor/bin/mtk_storageproxyd
 # vendor/bin/muxreport
-# vendor/bin/netdagent
+vendor/bin/netdagent
 # vendor/bin/netdc
 # vendor/bin/nfcstackp-vendor
 vendor/bin/nvram_daemon
@@ -2436,7 +2436,7 @@ vendor/etc/init/mtk_lbs_service.rc
 # vendor/etc/init/mtklog.rc
 vendor/etc/init/mtkpower_applist-mtk-default.rc
 # vendor/etc/init/muxreport.rc
-# vendor/etc/init/netdagent.rc
+vendor/etc/init/netdagent.rc
 # vendor/etc/init/networksetting.rc
 vendor/etc/init/nvram_daemon.rc
 # vendor/etc/init/thermal-mediatek.rc
